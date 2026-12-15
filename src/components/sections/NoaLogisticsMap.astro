@@ -1,0 +1,196 @@
+---
+/**
+ * 5. ENVÍOS — "Envíos sin cargo en SALTA Y JUJUY"
+ * Visualización cartográfica vectorial limpia del corredor Salta–Jujuy
+ * animada con GSAP ScrollTrigger (stroke-dashoffset).
+ */
+---
+
+<section
+  id="envios"
+  class="relative w-full overflow-hidden bg-obsidian-950 py-24 sm:py-32 text-white border-t border-white/12"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <!-- Titular contundente fiel al documento -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-3" data-anim>
+          <span
+            class="h-[3px] w-6 bg-white/30 border-r-[6px] border-r-smart-yellow"
+            aria-hidden="true"></span>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+            Envíos
+          </p>
+        </div>
+
+        <h2
+          data-mask
+          class="mt-5 text-[clamp(2.35rem,4.8vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-white"
+        >
+          Envíos sin cargo en <span class="text-smart-yellow">SALTA Y JUJUY</span>
+        </h2>
+
+        <div
+          data-stagger
+          class="mt-10 grid grid-cols-2 border-t border-b border-white/14 divide-x divide-white/14"
+        >
+          <div class="py-6 pr-6">
+            <span class="font-mono text-xs text-smart-yellow">01</span>
+            <p class="mt-2 text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
+              Salta
+            </p>
+          </div>
+          <div class="py-6 pl-6">
+            <span class="font-mono text-xs text-smart-yellow">02</span>
+            <p class="mt-2 text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
+              Jujuy
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa vectorial técnico del corredor Salta – Jujuy -->
+      <div class="lg:col-span-6">
+        <div
+          id="so-noa-map-stage"
+          class="relative border border-white/14 bg-[#0D0D10] p-6 sm:p-10"
+        >
+          <svg
+            viewBox="0 0 560 440"
+            class="h-auto w-full"
+            fill="none"
+            role="img"
+            aria-label="Mapa de cobertura sin cargo en Salta y Jujuy"
+          >
+            <!-- Silueta esquemática de Jujuy (Norte) -->
+            <path
+              d="M175 44 L268 32 L318 68 L306 132 L262 168 L194 176 L148 134 L152 78 Z"
+              fill="rgba(255,242,0,0.05)"
+              stroke="rgba(255,255,255,0.28)"
+              stroke-width="1.3"
+            />
+
+            <!-- Silueta esquemática de Salta (Centro-Sur y Este envolvente) -->
+            <path
+              d="M148 134 L194 176 L262 168 L306 132 L368 96 L456 124 L444 242 L364 316 L296 388 L178 396 L104 334 L88 232 L124 172 Z"
+              fill="rgba(255,255,255,0.03)"
+              stroke="rgba(255,255,255,0.28)"
+              stroke-width="1.3"
+            />
+
+            <!-- Trazas logísticas base -->
+            <path
+              d="M232 254 C236 212, 238 176, 236 128"
+              stroke="rgba(255,255,255,0.16)"
+              stroke-width="2"
+              stroke-dasharray="4 5"
+            />
+            <path
+              d="M232 254 C278 228, 322 188, 362 152"
+              stroke="rgba(255,255,255,0.16)"
+              stroke-width="1.6"
+              stroke-dasharray="4 5"
+            />
+            <path
+              d="M232 254 C244 294, 258 324, 266 352"
+              stroke="rgba(255,255,255,0.16)"
+              stroke-width="1.6"
+              stroke-dasharray="4 5"
+            />
+
+            <!-- Trazas activas luminosas animadas por scroll en Smart Yellow -->
+            <path
+              class="so-noa-route"
+              d="M232 254 C236 212, 238 176, 236 128"
+              stroke="#FFF200"
+              stroke-width="2.6"
+              stroke-linecap="square"
+            />
+            <path
+              class="so-noa-route"
+              d="M232 254 C278 228, 322 188, 362 152"
+              stroke="#FFF200"
+              stroke-width="1.8"
+              stroke-linecap="square"
+            />
+            <path
+              class="so-noa-route"
+              d="M232 254 C244 294, 258 324, 266 352"
+              stroke="#FFF200"
+              stroke-width="1.8"
+              stroke-linecap="square"
+            />
+
+            <!-- Nodo Principal Salta -->
+            <circle cx="232" cy="254" r="9" fill="#FFF200" fill-opacity="0.22" />
+            <circle cx="232" cy="254" r="4.5" fill="#FFF200" />
+            <text
+              x="248"
+              y="259"
+              fill="#FFFFFF"
+              font-family="Plus Jakarta Sans, sans-serif"
+              font-size="14"
+              font-weight="700"
+              letter-spacing="0.08em"
+            >
+              SALTA
+            </text>
+
+            <!-- Nodo Principal Jujuy -->
+            <circle cx="236" cy="128" r="9" fill="#FFF200" fill-opacity="0.22" />
+            <circle cx="236" cy="128" r="4.5" fill="#FFF200" />
+            <text
+              x="252"
+              y="133"
+              fill="#FFFFFF"
+              font-family="Plus Jakarta Sans, sans-serif"
+              font-size="14"
+              font-weight="700"
+              letter-spacing="0.08em"
+            >
+              JUJUY
+            </text>
+
+            <!-- Nodos secundarios del corredor -->
+            <circle cx="362" cy="152" r="3" fill="#FFFFFF" />
+            <circle cx="266" cy="352" r="3" fill="#FFFFFF" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const stage = document.getElementById('so-noa-map-stage');
+  if (stage) {
+    const routes = stage.querySelectorAll<SVGPathElement>('.so-noa-route');
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      routes.forEach((path) => {
+        const length = path.getTotalLength();
+        gsap.set(path, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          duration: 1.35,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: stage,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+      });
+    });
+  }
+</script>

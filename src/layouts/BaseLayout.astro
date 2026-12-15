@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import OpticalSvgFilters from '../components/ui/OpticalSvgFilters.astro';
+import { SITE_CONFIG } from '../config/site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE_CONFIG.brandName} — ${SITE_CONFIG.conceptTagline}`,
+  description = 'SMART OPTICAL brinda soluciones integrales a ópticas del Norte Argentino: cristales, servicios de laboratorio, calibrado sin cargo, amplio stock, logística propia y plataforma digital de pedidos.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-obsidian-950 text-zinc-50 selection:bg-smart-yellow selection:text-obsidian-950">
+    <OpticalSvgFilters />
+    <slot />
+
+    <script>
+      import { initSmoothScrollEngine } from '../scripts/smoothScrollEngine';
+      initSmoothScrollEngine();
+    </script>
+  </body>
+</html>

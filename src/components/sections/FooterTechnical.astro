@@ -1,0 +1,40 @@
+---
+import { MAIN_NAV_LINKS, SITE_CONFIG } from '../../config/site.config';
+import { SmartBrandMark } from '../ui/SmartBrandMark';
+---
+
+<footer class="w-full border-t border-white/12 bg-obsidian-950 py-14 text-white">
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="flex flex-col justify-between gap-10 md:flex-row md:items-center">
+      <div>
+        <SmartBrandMark variant="horizontal" tone="dark" />
+        <p class="mt-3 text-sm text-white/70">
+          {SITE_CONFIG.conceptTagline}
+        </p>
+      </div>
+
+      <nav
+        aria-label="Enlaces del pie de página"
+        class="flex flex-wrap items-center gap-x-6 gap-y-3"
+      >
+        {
+          MAIN_NAV_LINKS.map((item) => (
+            <a
+              href={item.href}
+              class="text-xs font-medium uppercase tracking-[0.1em] text-white/65 hover:text-smart-yellow"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} {SITE_CONFIG.brandName}. Norte Argentino.</p>
+      <p class="font-medium text-smart-yellow/80">
+        {SITE_CONFIG.exclusivityNotice}
+      </p>
+    </div>
+  </div>
+</footer>

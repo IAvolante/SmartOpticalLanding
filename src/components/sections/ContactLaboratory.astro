@@ -1,0 +1,164 @@
+---
+import { SITE_CONFIG } from '../../config/site.config';
+---
+
+<section
+  id="contacto"
+  class="relative w-full bg-obsidian-950 py-24 sm:py-32 text-white border-t border-white/12"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <!-- 9. CONTACTO — Estamos para ayudarte. -->
+    <div class="grid grid-cols-1 items-baseline gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-anim>
+        <div class="inline-flex items-center gap-3">
+          <span
+            class="h-[3px] w-6 bg-white/30 border-r-[6px] border-r-smart-yellow"
+            aria-hidden="true"></span>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+            Contacto
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <h2
+          data-mask
+          class="text-[clamp(2.1rem,4vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.032em] text-white"
+        >
+          Estamos para ayudarte.
+        </h2>
+      </div>
+    </div>
+
+    <!-- Ficha SMART OPTICAL + Google Maps -->
+    <div class="mt-14 sm:mt-16 grid grid-cols-1 border-t border-b border-white/14 lg:grid-cols-12">
+      <!-- Datos de contacto y botones WHATSAPP + CÓMO LLEGAR -->
+      <div class="lg:col-span-5 flex flex-col justify-between border-b border-white/14 bg-[#0D0D10] p-7 sm:p-10 lg:border-b-0 lg:border-r">
+        <div>
+          <h3 class="text-lg font-bold uppercase tracking-[0.14em] text-smart-yellow">
+            {SITE_CONFIG.brandName}
+          </h3>
+
+          <dl class="mt-7 divide-y divide-white/10 border-t border-b border-white/10 text-sm">
+            <!-- Dirección -->
+            <div class="flex items-start gap-3.5 py-4">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-smart-yellow" fill="none" aria-hidden="true">
+                <path d="M10 17.5C10 17.5 15.5 12.4 15.5 8A5.5 5.5 0 1 0 4.5 8C4.5 12.4 10 17.5 10 17.5Z" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="10" cy="8" r="1.8" fill="currentColor" />
+              </svg>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">
+                  Dirección
+                </dt>
+                <dd class="mt-1 text-white/90">{SITE_CONFIG.address}</dd>
+              </div>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="flex items-start gap-3.5 py-4">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-smart-yellow" fill="none" aria-hidden="true">
+                <path d="M4 3.5H7.2L8.6 7L6.8 8.3A10.5 10.5 0 0 0 11.7 13.2L13 11.4L16.5 12.8V16A1.5 1.5 0 0 1 15 17.5C8.9 17.5 2.5 11.1 2.5 5A1.5 1.5 0 0 1 4 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">
+                  Teléfono
+                </dt>
+                <dd class="mt-1">
+                  <a href={SITE_CONFIG.phoneHref} class="text-white/90 hover:text-smart-yellow">
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="flex items-start gap-3.5 py-4">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-smart-yellow" fill="none" aria-hidden="true">
+                <path d="M10 2.5A7.3 7.3 0 0 0 3.7 13.6L2.8 17.2L6.5 16.3A7.3 7.3 0 1 0 10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">
+                  WhatsApp
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={SITE_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-white/90 hover:text-smart-yellow"
+                  >
+                    {SITE_CONFIG.whatsappDisplay}
+                  </a>
+                </dd>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-start gap-3.5 py-4">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-smart-yellow" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" stroke="currentColor" stroke-width="1.5" />
+                <path d="M3 5L10 10.5L17 5" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">
+                  Email
+                </dt>
+                <dd class="mt-1">
+                  <a href={`mailto:${SITE_CONFIG.email}`} class="text-white/90 hover:text-smart-yellow">
+                    {SITE_CONFIG.email}
+                  </a>
+                </dd>
+              </div>
+            </div>
+
+            <!-- Horarios de atención -->
+            <div class="flex items-start gap-3.5 py-4">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-4 w-4 shrink-0 text-smart-yellow" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5" />
+                <path d="M10 6V10.2L12.8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">
+                  Horarios de atención
+                </dt>
+                <dd class="mt-1 text-white/90">{SITE_CONFIG.businessHours}</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Botones exactos: WHATSAPP y CÓMO LLEGAR -->
+        <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <a
+            href={SITE_CONFIG.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-[2px] bg-smart-yellow px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-obsidian-950 transition-colors duration-200 hover:bg-smart-yellow-hover"
+          >
+            <span>WHATSAPP</span>
+          </a>
+
+          <a
+            href={SITE_CONFIG.googleMapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/30 px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:border-smart-yellow hover:text-smart-yellow"
+          >
+            <span>CÓMO LLEGAR</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Google Maps en color claro original -->
+      <div class="lg:col-span-7 min-h-[340px] sm:min-h-[440px] bg-white">
+        <iframe
+          title="Ubicación de SMART OPTICAL en Google Maps"
+          src={SITE_CONFIG.googleMapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="h-full min-h-[340px] sm:min-h-[440px] w-full border-0"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

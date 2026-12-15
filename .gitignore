@@ -1,0 +1,23 @@
+# Build & Dependencies
+node_modules/
+dist/
+.astro/
+.output/
+.vercel/
+.netlify/
+
+# Local Reference Repositories (Read-only engineering inspiration)
+.reference-repos/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

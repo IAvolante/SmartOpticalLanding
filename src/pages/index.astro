@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IntroApertureOverlay from '../components/sections/IntroApertureOverlay.astro';
+import { FloatingLensNavbar } from '../components/islands/FloatingLensNavbar';
+import HeroLaboratory from '../components/sections/HeroLaboratory.astro';
+import WhySmartBento from '../components/sections/WhySmartBento.astro';
+import { OpticalCatalogSimulator } from '../components/islands/OpticalCatalogSimulator';
+import ServicesMatrix from '../components/sections/ServicesMatrix.astro';
+import NoaLogisticsMap from '../components/sections/NoaLogisticsMap.astro';
+import { AppSmartScrollytelling } from '../components/islands/AppSmartScrollytelling';
+import { BecomeClientB2BForm } from '../components/islands/BecomeClientB2BForm';
+import AboutUsEditorial from '../components/sections/AboutUsEditorial.astro';
+import ContactLaboratory from '../components/sections/ContactLaboratory.astro';
+import FooterTechnical from '../components/sections/FooterTechnical.astro';
+import FloatingWhatsAppB2B from '../components/ui/FloatingWhatsAppB2B.astro';
+---
+
+<BaseLayout>
+  <!-- Intro cinemática estilo Longo Studio con logo oficial + video -->
+  <IntroApertureOverlay />
+
+  <!-- MENÚ SUPERIOR: Inicio | Nosotros | Productos | Servicios | Envíos | App SMART | Contacto + 2 Botones -->
+  <FloatingLensNavbar client:load />
+
+  <main>
+    <!-- 1. HOME (Hero + 4 diferenciales rápidos visuales) -->
+    <HeroLaboratory />
+
+    <!-- 2. ¿POR QUÉ SMART? -->
+    <WhySmartBento />
+
+    <!-- 3. PRODUCTOS (5 categorías y 19 variantes oficiales) -->
+    <OpticalCatalogSimulator client:visible />
+
+    <!-- 4. SERVICIOS -->
+    <ServicesMatrix />
+
+    <!-- 5. ENVÍOS (Envíos sin cargo en SALTA Y JUJUY) -->
+    <NoaLogisticsMap />
+
+    <!-- 6. APP SMART (Mockups teléfono + computadora y los 4 pasos) -->
+    <AppSmartScrollytelling client:visible />
+
+    <!-- 7. QUIERO SER CLIENTE (Aviso exclusivo ópticas + Formulario 7 campos) -->
+    <BecomeClientB2BForm client:visible />
+
+    <!-- 8. NOSOTROS (Historia, Misión, Visión, 5 Valores y cierre) -->
+    <AboutUsEditorial />
+
+    <!-- 9. CONTACTO (Datos SMART OPTICAL + Google Maps + WhatsApp / Cómo llegar) -->
+    <ContactLaboratory />
+  </main>
+
+  <FooterTechnical />
+
+  <!-- WhatsApp flotante durante toda la navegación -->
+  <FloatingWhatsAppB2B />
+</BaseLayout>

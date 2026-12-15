@@ -1,0 +1,147 @@
+---
+const VALUES = [
+  {
+    index: '01',
+    title: 'Compromiso',
+    description:
+      'Entendemos las necesidades de cada óptica y trabajamos para dar una respuesta a la altura.',
+  },
+  {
+    index: '02',
+    title: 'Agilidad',
+    description:
+      'Sabemos que el tiempo importa. Buscamos que cada pedido y cada entrega se resuelvan de manera rápida y eficiente.',
+  },
+  {
+    index: '03',
+    title: 'Cercanía',
+    description:
+      'Construimos relaciones a largo plazo con nuestros clientes, basadas en la confianza y la atención personalizada.',
+  },
+  {
+    index: '04',
+    title: 'Innovación',
+    description:
+      'Incorporamos tecnología y mejoramos nuestros procesos para hacer cada vez más simple el trabajo de las ópticas.',
+  },
+  {
+    index: '05',
+    title: 'Calidad',
+    description:
+      'Cuidamos cada etapa del proceso, desde la selección de nuestros productos hasta el trabajo de laboratorio y la entrega final.',
+  },
+] as const;
+---
+
+<section
+  id="nosotros"
+  data-glass-occluder
+  class="relative w-full bg-clinical-100 py-24 sm:py-32 text-obsidian-950 border-t border-obsidian-950/12"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <!-- 8. NOSOTROS — Encabezado y narrativa palabra por palabra del documento -->
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="inline-flex items-center gap-3" data-anim>
+          <span
+            class="h-[3px] w-6 bg-obsidian-950 border-r-[6px] border-r-smart-yellow"
+            aria-hidden="true"></span>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600">
+            Nosotros
+          </p>
+        </div>
+
+        <h2
+          data-mask
+          class="mt-5 text-[clamp(2.05rem,3.8vw,3.4rem)] font-bold leading-[1.07] tracking-[-0.032em] text-obsidian-950"
+        >
+          Más que un proveedor, un aliado para tu óptica.
+        </h2>
+      </div>
+
+      <div
+        data-anim
+        data-delay="0.08"
+        class="lg:col-span-7 space-y-5 text-base sm:text-[17px] leading-[1.7] text-zinc-700"
+      >
+        <p>
+          En SMART OPTICAL brindamos soluciones ópticas integrales pensadas para acompañar y simplificar el trabajo diario de las ópticas.
+        </p>
+        <p>
+          Combinamos experiencia, tecnología, amplio stock, servicios de laboratorio y logística propia para ofrecer una respuesta ágil, confiable y cercana.
+        </p>
+        <p>
+          Entendemos que detrás de cada pedido hay una óptica esperando una solución. Por eso trabajamos para que nuestros clientes puedan resolver sus necesidades en un solo lugar, optimizando tiempos y contando con un equipo que los acompañe.
+        </p>
+        <p>
+          Nuestra evolución también es digital. A través de nuestra plataforma de pedidos, buscamos hacer cada vez más simple la forma de trabajar con SMART, permitiendo a nuestros clientes gestionar sus pedidos de manera rápida y autónoma.
+        </p>
+      </div>
+    </div>
+
+    <!-- Nuestra misión + Nuestra visión -->
+    <div
+      data-stagger
+      class="mt-16 grid grid-cols-1 divide-y divide-obsidian-950/14 border-t border-b border-obsidian-950/14 md:grid-cols-2 md:divide-y-0 md:divide-x md:divide-obsidian-950/14 bg-white"
+    >
+      <article class="p-8 sm:p-11 lg:p-12">
+        <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">
+          Nuestra misión
+        </h3>
+        <p class="mt-4 text-lg sm:text-xl font-medium leading-relaxed text-obsidian-950">
+          Brindar soluciones ópticas integrales que faciliten el trabajo de nuestros clientes, combinando productos, servicios, tecnología y logística con una atención ágil, cercana y confiable.
+        </p>
+      </article>
+
+      <article class="p-8 sm:p-11 lg:p-12">
+        <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">
+          Nuestra visión
+        </h3>
+        <p class="mt-4 text-lg sm:text-xl font-medium leading-relaxed text-obsidian-950">
+          Ser un referente en soluciones ópticas para el sector, impulsando una nueva forma de trabajar entre laboratorios y ópticas: más simple, rápida, tecnológica y eficiente.
+        </p>
+      </article>
+    </div>
+
+    <!-- Nuestros valores (los 5 exactos) -->
+    <div class="mt-16">
+      <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-zinc-600">
+        Nuestros valores
+      </h3>
+
+      <div
+        data-stagger
+        class="mt-6 grid grid-cols-1 divide-y divide-obsidian-950/14 border-t border-b border-obsidian-950/14 md:grid-cols-2 lg:grid-cols-5 lg:divide-y-0 lg:divide-x lg:divide-obsidian-950/14"
+      >
+        {
+          VALUES.map((val) => (
+            <article class="flex flex-col justify-between bg-clinical-100 p-7 sm:p-8">
+              <span class="font-mono text-xs text-zinc-400">{val.index}</span>
+              <div class="mt-8">
+                <h4 class="text-xl font-semibold tracking-[-0.02em] text-obsidian-950">
+                  {val.title}
+                </h4>
+                <p class="mt-2.5 text-[14.5px] leading-[1.6] text-zinc-600">
+                  {val.description}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Cierre institucional literal -->
+    <div
+      data-anim
+      class="mt-16 border-l-4 border-l-smart-yellow bg-obsidian-950 p-8 sm:p-12 text-white"
+    >
+      <p class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-smart-yellow">
+        Crecemos cuando nuestros clientes crecen.
+      </p>
+      <p class="mt-3 text-base sm:text-lg text-white/85">
+        Ese es el principio que guía nuestra manera de trabajar: construir relaciones.
+      </p>
+    </div>
+  </div>
+</section>
