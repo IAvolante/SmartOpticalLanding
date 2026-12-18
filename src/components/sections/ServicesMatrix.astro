@@ -1,8 +1,4 @@
 ---
-const servicesVideoMatches = import.meta.glob(
-  '/public/media/services-edging.mp4'
-);
-const hasServicesVideo = Object.keys(servicesVideoMatches).length > 0;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -33,88 +29,105 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
     </div>
 
-    <!-- Los 4 bloques exactos de SERVICIOS sin textos inventados -->
+    <!-- Los 4 bloques exactos de SERVICIOS con sus 3 videos dedicados -->
     <div class="mt-14 sm:mt-16 border-t border-b border-obsidian-950/14">
-      <!-- Fila superior: Calibrado sin cargo + Amplio stock de cristales para entrega inmediata (con video/visual real de cristales) -->
+      <!-- Fila superior: 01 Calibrado sin cargo + 02 Amplio stock de cristales para entrega inmediata -->
       <div
         data-stagger
         class="grid grid-cols-1 divide-y divide-obsidian-950/14 lg:grid-cols-12 lg:divide-y-0 lg:divide-x lg:divide-obsidian-950/14 border-b border-obsidian-950/14"
       >
-        <article class="lg:col-span-5 flex flex-col justify-between bg-white p-8 sm:p-10 lg:p-12">
+        <article class="lg:col-span-6 flex flex-col bg-white p-7 sm:p-10 lg:p-11">
           <span class="font-mono text-xs font-medium text-zinc-400">01</span>
 
-          <div class="mt-12 lg:mt-24">
-            <h3 class="text-2xl sm:text-[28px] font-semibold leading-[1.14] tracking-[-0.025em] text-obsidian-950">
+          <div class="mt-5 overflow-hidden border border-obsidian-950/14 border-t-2 border-t-smart-yellow bg-obsidian-950">
+            <video
+              src={`${base}/media/services-edging.mp4`}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="aspect-video w-full object-cover"
+            ></video>
+          </div>
+
+          <div class="mt-7">
+            <h3 class="text-2xl sm:text-[27px] font-semibold leading-[1.14] tracking-[-0.025em] text-obsidian-950">
               Calibrado sin cargo
             </h3>
-            <p class="mt-3.5 max-w-[40ch] text-[15.5px] leading-[1.65] text-zinc-600">
+            <p class="mt-3 max-w-[44ch] text-[15.5px] leading-[1.65] text-zinc-600">
               Comprá tus cristales en SMART y accedé al servicio de calibrado sin costo.
             </p>
           </div>
         </article>
 
-        <article class="lg:col-span-7 flex flex-col justify-between bg-clinical-100 p-8 sm:p-10 lg:p-12">
-          <div class="flex items-baseline justify-between gap-4">
-            <span class="font-mono text-xs font-medium text-zinc-400">02</span>
-            <h3 class="flex-1 text-2xl sm:text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-obsidian-950">
-              Amplio stock de cristales para entrega inmediata
-            </h3>
+        <article class="lg:col-span-6 flex flex-col bg-clinical-100 p-7 sm:p-10 lg:p-11">
+          <span class="font-mono text-xs font-medium text-zinc-400">02</span>
+
+          <div class="mt-5 overflow-hidden border border-obsidian-950/14 border-t-2 border-t-smart-yellow bg-obsidian-950">
+            <video
+              src={`${base}/media/services-stock-vault.mp4`}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="aspect-video w-full object-cover"
+            ></video>
           </div>
 
-          <!-- Galería audiovisual real de cristales y laboratorio (sin cajas de texto vacías) -->
-          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="overflow-hidden border border-obsidian-950/14 border-t-2 border-t-smart-yellow bg-black">
-              <video
-                src={hasServicesVideo ? `${base}/media/services-edging.mp4` : `${base}/media/hero-optical-bench.mp4`}
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                class="aspect-video w-full object-cover"
-              ></video>
-            </div>
-            <div class="overflow-hidden border border-obsidian-950/14 border-t-2 border-t-smart-yellow bg-black">
-              <video
-                src={`${base}/media/lens-ar-coating.mp4`}
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                class="aspect-video w-full object-contain bg-black"
-              ></video>
-            </div>
+          <div class="mt-7">
+            <h3 class="max-w-[26ch] text-2xl sm:text-[27px] font-semibold leading-[1.15] tracking-[-0.025em] text-obsidian-950">
+              Amplio stock de cristales para entrega inmediata
+            </h3>
           </div>
         </article>
       </div>
 
-      <!-- Fila inferior: Asesoramiento + Preparación y despacho -->
+      <!-- Fila inferior: 03 Asesoramiento + 04 Preparación y despacho -->
       <div
         data-stagger
-        class="grid grid-cols-1 divide-y divide-obsidian-950/14 md:grid-cols-12 md:divide-y-0 md:divide-x md:divide-obsidian-950/14"
+        class="grid grid-cols-1 divide-y divide-obsidian-950/14 lg:grid-cols-12 lg:divide-y-0 lg:divide-x lg:divide-obsidian-950/14"
       >
-        <article class="md:col-span-6 flex flex-col justify-between bg-clinical-100 p-8 sm:p-10 lg:p-12">
+        <article class="lg:col-span-4 flex flex-col justify-between bg-clinical-100 p-7 sm:p-10 lg:p-11">
           <span class="font-mono text-xs font-medium text-zinc-400">03</span>
-          <div class="mt-10 sm:mt-14">
+          <div class="mt-10 lg:mt-16">
             <h3 class="text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-obsidian-950">
               Asesoramiento
             </h3>
-            <p class="mt-3 max-w-[42ch] text-[15.5px] leading-[1.65] text-zinc-600">
+            <p class="mt-3 max-w-[38ch] text-[15.5px] leading-[1.65] text-zinc-600">
               Te ayudamos a encontrar la solución indicada para cada trabajo.
             </p>
           </div>
         </article>
 
-        <article class="md:col-span-6 flex flex-col justify-between bg-white p-8 sm:p-10 lg:p-12">
-          <span class="font-mono text-xs font-medium text-zinc-400">04</span>
-          <div class="mt-10 sm:mt-14">
-            <h3 class="text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-obsidian-950">
-              Preparación y despacho
-            </h3>
-            <p class="mt-3 max-w-[44ch] text-[15.5px] leading-[1.65] text-zinc-600">
-              Procesamos tus pedidos para que lleguen a tu óptica de forma rápida y segura.
-            </p>
+        <article class="lg:col-span-8 bg-white p-7 sm:p-10 lg:p-11">
+          <div class="grid h-full grid-cols-1 gap-7 md:grid-cols-12 md:items-stretch lg:gap-9">
+            <div class="md:col-span-5 flex flex-col justify-between">
+              <span class="font-mono text-xs font-medium text-zinc-400">04</span>
+              <div class="mt-8 md:mt-12">
+                <h3 class="text-2xl sm:text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-obsidian-950">
+                  Preparación y despacho
+                </h3>
+                <p class="mt-3 max-w-[36ch] text-[15.5px] leading-[1.65] text-zinc-600">
+                  Procesamos tus pedidos para que lleguen a tu óptica de forma rápida y segura.
+                </p>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 flex items-center">
+              <div class="w-full overflow-hidden border border-obsidian-950/14 border-t-2 border-t-smart-yellow bg-obsidian-950">
+                <video
+                  src={`${base}/media/services-dispatch-qc.mp4`}
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  class="aspect-video w-full object-cover"
+                ></video>
+              </div>
+            </div>
           </div>
         </article>
       </div>
